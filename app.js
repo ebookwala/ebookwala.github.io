@@ -438,11 +438,12 @@ async function initBookPage() {
             <div class="price-tag ${isFree ? 'free' : ''}">${isFree ? 'Free' : '₹' + book.price}</div>
             ${actions}
             <div class="share-wrap" id="shareWrap"></div>
-            <p class="preview-label">📖 Namuna (koi login zaroori nahi):</p>
-            <div class="preview-box" id="previewBox">${book.preview}</div>
+            <p class="preview-label">📖 Namuna (koi login zaroori nahi, pehle 15 pages):</p>
+            <div class="preview-box" id="previewBox"><p class="login-note">${book.preview || ""}</p></div>
         </div>`;
 
     initShare(book);
+    initSamplePreview(book);
 
     if (isFree && book.file) {
         document.getElementById("readBtn").addEventListener("click", () => {
@@ -584,6 +585,104 @@ function initShare(book) {
         toast(ok ? "✅ Link copy ho gaya, ab Instagram mein paste karke share karein." : "Instagram par link manually paste karein: " + url);
         window.open("https://www.instagram.com/", "_blank", "noopener");
     });
+}
+
+// ---------- Free 15-page sample (no login) on the book detail page ----------
+let pdfJsLoadPromise = null;
+function ensurePdfJs() {
+    if (window.pdfjsLib) return Promise.resolve();
+    if (pdfJsLoadPromise) return pdfJsLoadPromise;
+    pdfJsLoadPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+        s.onload = () => {
+            try {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+                resolve();
+            } catch (e) { reject(e); }
+        };
+        s.onerror = () => reject(new Error("load failed"));
+        document.head.appendChild(s);
+    });
+    return pdfJsLoadPromise;
+}
+
+const SAMPLE_PAGE_LIMIT = 15;
+
+function initSamplePreview(book) {
+    const box = document.getElementById("previewBox");
+    if (!box) return;
+    if (!book.file || !/\.pdf$/i.test(book.file)) return; // keep the plain text teaser
+    const introText = book.preview ? `<p class="login-note">${book.preview}</p>` : "";
+    box.innerHTML = `${introText}<p class="login-note" id="sampleMsg">📖 Namuna load ho raha hai…</p>
+        <div class="sample-canvas-wrap" id="sampleWrap" style="display:none"></div>
+        <div class="sample-bar" id="sampleBar" style="display:none"></div>`;
+    const msg = document.getElementById("sampleMsg");
+    const wrap = document.getElementById("sampleWrap");
+    const bar = document.getElementById("sampleBar");
+
+    ensurePdfJs().then(() => startSampleReader(book, msg, wrap, bar))
+        .catch(() => { msg.textContent = "Namuna load nahi ho paaya."; });
+}
+
+async function startSampleReader(book, msg, wrap, bar) {
+    try {
+        const pdf = await pdfjsLib.getDocument({ url: book.file }).promise;
+        const limit = Math.min(SAMPLE_PAGE_LIMIT, pdf.numPages);
+        let page = 0;
+
+        msg.style.display = "none";
+        wrap.style.display = "block";
+        bar.style.display = "flex";
+        wrap.innerHTML = '<canvas id="sampleCanvas" style="display:block;margin:0 auto;max-width:100%;background:#fff;border-radius:6px"></canvas>';
+        const canvas = document.getElementById("sampleCanvas");
+        let busy = false, pending = null;
+
+        const render = async p => {
+            if (busy) { pending = p; return; }
+            busy = true;
+            try {
+                const pg = await pdf.getPage(p + 1);
+                const base = pg.getViewport({ scale: 1 });
+                const cssW = Math.min(wrap.clientWidth - 10 || 600, 700);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const vp = pg.getViewport({ scale: (cssW / base.width) * dpr });
+                canvas.width = vp.width; canvas.height = vp.height;
+                canvas.style.width = (vp.width / dpr) + "px";
+                await pg.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+            } catch (e) {}
+            busy = false;
+            if (pending !== null) { const n = pending; pending = null; render(n); }
+        };
+        bar.innerHTML = `
+            <button id="sPrev">◀ Pichla</button>
+            <span id="sNum">1 / ${limit}</span>
+            <button id="sNext">Agla ▶</button>`;
+        const show = p => {
+            page = Math.min(limit - 1, Math.max(0, p));
+            document.getElementById("sNum").textContent = (page + 1) + " / " + limit;
+            document.getElementById("sPrev").disabled = page === 0;
+            document.getElementById("sNext").disabled = page === limit - 1;
+            render(page);
+        };
+        document.getElementById("sPrev").addEventListener("click", () => show(page - 1));
+        document.getElementById("sNext").addEventListener("click", () => show(page + 1));
+        wrap.addEventListener("contextmenu", e => e.preventDefault());
+        wrap.addEventListener("copy", e => e.preventDefault());
+        window.addEventListener("resize", () => render(page));
+        show(0);
+
+        if (pdf.numPages > limit) {
+            const note = document.createElement("p");
+            note.className = "login-note";
+            note.style.marginTop = "10px";
+            note.textContent = `Yeh sirf pehle ${limit} pages ka namuna hai (total ${pdf.numPages} pages). Poora padhne ke liye khareedein ya 3-din free trial lein.`;
+            bar.insertAdjacentElement("afterend", note);
+        }
+    } catch (err) {
+        msg.style.display = "block";
+        msg.textContent = "Namuna load nahi ho paaya.";
+    }
 }
 
 // ---------- Online reader ----------

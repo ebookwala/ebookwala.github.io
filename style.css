@@ -216,3 +216,4 @@ nav.categories button:hover{transform:translateY(-2px) scale(1.06)}
   .mini-btn{font-size:.72rem;padding:7px 4px}
   .card-actions{flex-direction:column}
 }
+.preview-box .login-note{font-style:normal}.sample-canvas-wrap{margin-top:12px;text-align:center}.sample-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;flex-wrap:wrap}.sample-bar button{background:var(--accent-dark);color:#fff;border:0;border-radius:8px;padding:6px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-style:normal}.sample-bar button:disabled{opacity:.35;cursor:default}.sample-bar span{color:var(--muted);font-size:.95rem;font-style:normal}
