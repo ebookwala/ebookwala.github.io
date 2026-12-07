@@ -1,0 +1,37 @@
+name: Pre-render homepage book grid
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - books.json
+      - scripts/prerender.py
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # So this job's own commit doesn't re-trigger itself in a loop.
+          fetch-depth: 1
+
+      - name: Run prerender script
+        run: python3 scripts/prerender.py
+
+      - name: Commit updated index.html (if changed)
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "index.html unchanged — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Auto: pre-render homepage book grid from books.json [skip ci]"
+          git push
