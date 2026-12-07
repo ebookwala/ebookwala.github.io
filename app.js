@@ -444,6 +444,29 @@ function initHeaderMenu() {
     });
 }
 
+// Same-category "Related Books" strip shown below a book's own detail
+// panel, so a reader who finishes one book (or is just browsing) has a
+// next one to click into, same topic.
+function relatedBooksHtml(book, allBooks) {
+    const related = allBooks
+        .filter(b => b.id !== book.id && b.category === book.category)
+        .slice(0, 6);
+    if (!related.length) return "";
+    return `<div style="flex:1 1 100%; margin-top:28px">
+        <h3 class="section-label">📚 ${book.category} ki aur ebooks</h3>
+        <div class="recent-strip">${related.map(b => {
+            const t = bookType(b);
+            const priceText = t === "free" ? "Free" : ("₹" + b.price);
+            return `
+            <a class="recent-card" href="${encodeURIComponent(b.id)}.html">
+                <img src="${b.cover}" alt="${b.title}" loading="lazy">
+                <span>${b.title}</span>
+                <span style="color:var(--accent-dark);font-weight:700">${priceText}</span>
+            </a>`;
+        }).join("")}</div>
+    </div>`;
+}
+
 // ---------- Book detail page ----------
 async function initBookPage() {
     initAuthBar();
@@ -518,7 +541,8 @@ async function initBookPage() {
             <div class="share-wrap" id="shareWrap"></div>
             <p class="preview-label">📖 Namuna (koi login zaroori nahi, pehle 15 pages):</p>
             <div class="preview-box" id="previewBox"><p class="login-note">${book.preview || ""}</p></div>
-        </div>`;
+        </div>
+        ${relatedBooksHtml(book, books)}`;
 
     initShare(book);
     initSamplePreview(book);
