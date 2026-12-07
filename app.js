@@ -627,7 +627,11 @@ function initSamplePreview(book) {
 
 async function startSampleReader(book, msg, wrap, bar) {
     try {
-        const pdf = await pdfjsLib.getDocument({ url: book.file }).promise;
+        // Use the small, pre-cut sample file when one exists, so previewing
+        // a book doesn't download the entire (often 10-80MB) paid PDF just
+        // to show 15 pages. Falls back to the full file for older/free
+        // books that don't have one yet.
+        const pdf = await pdfjsLib.getDocument({ url: book.samplePdf || book.file }).promise;
         const limit = Math.min(SAMPLE_PAGE_LIMIT, pdf.numPages);
         let page = 0;
 
@@ -672,11 +676,11 @@ async function startSampleReader(book, msg, wrap, bar) {
         window.addEventListener("resize", () => render(page));
         show(0);
 
-        if (pdf.numPages > limit) {
+        if (book.samplePdf || pdf.numPages > limit) {
             const note = document.createElement("p");
             note.className = "login-note";
             note.style.marginTop = "10px";
-            note.textContent = `Yeh sirf pehle ${limit} pages ka namuna hai (total ${pdf.numPages} pages). Poora padhne ke liye khareedein ya 3-din free trial lein.`;
+            note.textContent = `Yeh sirf pehle ${limit} pages ka namuna hai. Poori ebook padhne ke liye khareedein ya 3-din free trial lein.`;
             bar.insertAdjacentElement("afterend", note);
         }
     } catch (err) {

@@ -10,7 +10,8 @@
     "preview": "Har rishta apne saath kuch sawal leke aata hai, hum kitna khulke baat karte hain, kitna bharosa karte hain, aur apne faisle khud kitni himmat se lete hain...",
     "razorpayLink": "https://rzp.io/rzp/n0Is6wu",
     "free": false,
-    "file": "apne-rishte-apne-faisle.pdf"
+    "file": "apne-rishte-apne-faisle.pdf",
+    "samplePdf": "apne-rishte-apne-faisle-sample.pdf"
   },
   {
     "id": "aakarshan-ka-manovigyan",
@@ -23,7 +24,8 @@
     "preview": "Kisi vyakti ki aawaz, muskaan, baatcheet ya prakritik gandh aapko uski or khinch sakti hai. Is kitaab mein aakarshan aur anukulta, pehli chhaap, paraspar ruchi aur swasth judaav ko saral tareeke se samjhaya gaya hai...",
     "razorpayLink": "https://rzp.io/rzp/C7tGSnWw",
     "free": false,
-    "file": "aakarshan-ka-manovigyan.pdf"
+    "file": "aakarshan-ka-manovigyan.pdf",
+    "samplePdf": "aakarshan-ka-manovigyan-sample.pdf"
   },
   {
     "id": "chatgpt-mastering-volume-1",
@@ -36,7 +38,8 @@
     "preview": "AI ka vikas kisi ek din mein nahi hua. Ginti, tark aur niyamon se shuru hokar shodhkartaon ne aise model banaye jo data se seekhte hain. 1950 ke dashak mein mashin buddhimatta par charcha tez hui, phir machine learning aaya, aur aaj hum ChatGPT jaise bade bhasha model istemal karte hain...",
     "razorpayLink": "https://rzp.io/rzp/geaH1k64",
     "free": false,
-    "file": "chatgpt-mastering-volume-1.pdf"
+    "file": "chatgpt-mastering-volume-1.pdf",
+    "samplePdf": "chatgpt-mastering-volume-1-sample.pdf"
   },
   {
     "id": "chatgpt-mastering-volume-2",
@@ -49,7 +52,8 @@
     "preview": "Image Generation mein safal parinam sirf zyada visheshan jodne se nahi milta. Drishya ka uddeshya, darshak, upyog-madhyam aur pramukh vishay pehle tay karna padta hai. Is kitaab mein aap seekhenge ki ek chhote prompt ko kaise niyantrit tareeke se behtar banaya jaye...",
     "razorpayLink": "https://rzp.io/rzp/VkSw5ZK",
     "free": false,
-    "file": "chatgpt-mastering-volume-2.pdf"
+    "file": "chatgpt-mastering-volume-2.pdf",
+    "samplePdf": "chatgpt-mastering-volume-2-sample.pdf"
   },
   {
     "id": "chatgpt-mastering-volume-3",
@@ -62,7 +66,8 @@
     "preview": "Programming sikhna ek hi din mein nahi hota, lekin sahi kram se shuru karne par yeh saral ho jata hai. Is kitaab mein aap pehle programming ka parichay, phir HTML aur CSS ki buniyaad seekhte hain, aur dekhte hain ki ChatGPT aur Codex kaise aapke coding kaam mein madad karte hain...",
     "razorpayLink": "https://rzp.io/rzp/7DxETGL1",
     "free": false,
-    "file": "chatgpt-mastering-volume-3.pdf"
+    "file": "chatgpt-mastering-volume-3.pdf",
+    "samplePdf": "chatgpt-mastering-volume-3-sample.pdf"
   },
   {
     "id": "chatgpt-mastering-volume-4",
@@ -75,7 +80,8 @@
     "preview": "Padhai ka sabse bada sawal yeh hota hai ki shuru kahan se karein. Is kitaab mein aap Study Mode se shuruaat karte hain, phir apni adhyayan yojana banate hain, aur dekhte hain ki ChatGPT tuition, bhasha seekhne, anuvad aur pariksha taiyari mein kaise madad kar sakta hai...",
     "razorpayLink": "https://rzp.io/rzp/xGwFzs4O",
     "free": false,
-    "file": "chatgpt-mastering-volume-4.pdf"
+    "file": "chatgpt-mastering-volume-4.pdf",
+    "samplePdf": "chatgpt-mastering-volume-4-sample.pdf"
   },
   {
     "id": "chatgpt-mastering-combo",
@@ -106,7 +112,8 @@
     "preview": "सुरक्षा, स्वतंत्रता, जोखिम और विकास के बीच समझदारी से निर्णय लेने की व्यावहारिक पुस्तक। यह पुस्तक नहीं पूछती कि कौन श्रेष्ठ है, बल्कि पूछती है कि आपके संसाधनों, परिवार और समय के लिए अभी कौन-सा निर्णय समझदारी है...",
     "razorpayLink": "https://rzp.io/rzp/kumXRTC",
     "free": false,
-    "file": "naukri-ya-business.pdf"
+    "file": "naukri-ya-business.pdf",
+    "samplePdf": "naukri-ya-business-sample.pdf"
   },
   {
     "id": "rahu-mahagranth",
@@ -123,7 +130,8 @@
     "files": [
       "rahu-mahagranth-p1.pdf",
       "rahu-mahagranth-p2.pdf"
-    ]
+    ],
+    "samplePdf": "rahu-mahagranth-sample.pdf"
   },
   {
     "id": "gemini-encyclopedia-volume-1",
@@ -136,7 +144,8 @@
     "preview": "आप एक धैर्यवान हिंदी AI प्रशिक्षक हैं। विषय: कॉपीराइट आधार। मेरा उद्देश्य: मूल रचना और उपयोग अधिकार। कृपया शुरुआती व्यक्ति के लिए 5 स्पष्ट चरण, 2 उदाहरण, 3 आम गलतियाँ और एक जाँच-सूची दें। तथ्य अनिश्चित हों तो साफ बताएं...",
     "razorpayLink": "https://rzp.io/rzp/tpKoT1K",
     "free": false,
-    "file": "gemini-encyclopedia-volume-1.pdf"
+    "file": "gemini-encyclopedia-volume-1.pdf",
+    "samplePdf": "gemini-encyclopedia-volume-1-sample.pdf"
   },
   {
     "id": "gemini-encyclopedia-volume-2",
@@ -149,7 +158,8 @@
     "preview": "विषय: [मुख्य विषय] | कार्य: AI Image Generation का परिचय | दर्शक: [लक्षित समूह] | शैली: [विशिष्ट दृश्य भाषा] | अनुपात: [9:16/16:9/1:1] | अनिवार्य विवरण: [सूची] | वर्जित विवरण: [सूची] | गुणवत्ता समीक्षा: [जाँच मानदंड]।",
     "razorpayLink": "https://rzp.io/rzp/EuvpO0s",
     "free": false,
-    "file": "gemini-encyclopedia-volume-2.pdf"
+    "file": "gemini-encyclopedia-volume-2.pdf",
+    "samplePdf": "gemini-encyclopedia-volume-2-sample.pdf"
   },
   {
     "id": "gemini-encyclopedia-volume-3",
@@ -162,7 +172,8 @@
     "preview": "आवश्यक इनपुट, स्वीकृत आउटपुट, विफलता की स्थिति और डेटा-अधिकार पहले लिखें। समस्या निर्धारण: कौन-सा निर्णय मॉडल लेगा और कौन-सा निर्णय निश्चित कोड या व्यक्ति लेगा, अलग करें। न्यूनतम परीक्षण: तीन सामान्य, दो अस्पष्ट और दो त्रुटिपूर्ण इनपुट बनाएं।",
     "razorpayLink": "https://rzp.io/rzp/6uGaelC",
     "free": false,
-    "file": "gemini-encyclopedia-volume-3.pdf"
+    "file": "gemini-encyclopedia-volume-3.pdf",
+    "samplePdf": "gemini-encyclopedia-volume-3-sample.pdf"
   },
   {
     "id": "gemini-encyclopedia-combo",
@@ -192,7 +203,8 @@
     "preview": "सूर्य आत्मा, पिता, नेतृत्व, सरकारी कार्य एवं आत्मविश्वास का कारक है। जन्मकुंडली में सूर्य की स्थिति व्यक्तित्व, करियर, स्वास्थ्य एवं पारिवारिक संबंधों को गहराई से प्रभावित करती है...",
     "razorpayLink": "https://rzp.io/rzp/tmlEs0U",
     "free": false,
-    "file": "surya-mahavigyan.pdf"
+    "file": "surya-mahavigyan.pdf",
+    "samplePdf": "surya-mahavigyan-sample.pdf"
   },
   {
     "id": "youtube-se-bane-crorepati",
@@ -205,7 +217,8 @@
     "preview": "Drishya ka arth kisi video ko dekha jaana hai; ek drishya grahak ya bhugtan nahi hai. Impression ke zariye video ka shirshak aur thumbnail kisi screen par dikhne ka sanket milta hai. Aay ya rajasva bikri aur bhugtan ki kul rakam hai...",
     "razorpayLink": "",
     "free": false,
-    "file": "youtube-se-bane-crorepati.pdf"
+    "file": "youtube-se-bane-crorepati.pdf",
+    "samplePdf": "youtube-se-bane-crorepati-sample.pdf"
   },
   {
     "id": "mobile-se-online-kamai",
@@ -218,7 +231,8 @@
     "preview": "Yeh pustak mobile se seva, samagri aur digital utpad banane ke sau alag tareekon ko shuruaati star se samjhati hai. Har adhyay kaam ki seema, namuna, grahak se baatcheet, mulya tay karne aur suraksha ka abhyas deta hai...",
     "razorpayLink": "",
     "free": false,
-    "file": "mobile-se-online-kamai.pdf"
+    "file": "mobile-se-online-kamai.pdf",
+    "samplePdf": "mobile-se-online-kamai-sample.pdf"
   },
   {
     "id": "swar-vigyan-avachetan-man",
@@ -231,7 +245,8 @@
     "preview": "सुबह जागते ही कोई व्यक्ति मोबाइल उठाता है, संदेश पढ़ता है और बिना सोचे कुछ मिनट उसमें खो जाता है। क्या श्वास का यही शांत या सक्रिय स्वर हमारे इन स्वचालित निर्णयों से जुड़ा है, और परंपरा का यह दावा आज के शोध में कहाँ तक टिकता है...",
     "razorpayLink": "https://rzp.io/rzp/m5lsAKB",
     "free": false,
-    "file": "swar-vigyan-avachetan-man.pdf"
+    "file": "swar-vigyan-avachetan-man.pdf",
+    "samplePdf": "swar-vigyan-avachetan-man-sample.pdf"
   },
   {
     "id": "surya-mahadasha",
@@ -257,7 +272,8 @@
     "preview": "भारतीय सनातन संस्कृति में प्रकृति के प्रत्येक कण को ईश्वर का स्वरूप मानकर उसकी आराधना की गई है। हमारे ऋषियों ने हिमालय की कंदराओं से लेकर राजस्थान और कच्छ के तप्त मरुस्थलों तक उगने वाली प्रत्येक वनस्पति के सूक्ष्म गुणों का गहन अनुसंधान किया। इसी अनुसंधान की एक अनमोल देन है—गुग्गुल...",
     "razorpayLink": "https://rzp.io/rzp/HwuX8RD",
     "free": false,
-    "file": "guggul.pdf"
+    "file": "guggul.pdf",
+    "samplePdf": "guggul-sample.pdf"
   },
   {
     "id": "khud-ko-sanwaro-aur-dhanwan-ban-jao",
@@ -270,7 +286,8 @@
     "preview": "प्रिय पाठक, आपके हाथों में जो पुस्तक है, वह केवल शब्दों का संकलन नहीं, बल्कि प्राचीन वैदिक जीवन विज्ञान, आधुनिक मनोविज्ञान, सुगंध चिकित्सा, सौंदर्यशास्त्र और व्यावहारिक प्रोफेशनलिज़्म का एक दुर्लभ संगम है...",
     "razorpayLink": "https://rzp.io/rzp/ynXBDSw",
     "free": false,
-    "file": "khud-ko-sanwaro-aur-dhanwan-ban-jao.pdf"
+    "file": "khud-ko-sanwaro-aur-dhanwan-ban-jao.pdf",
+    "samplePdf": "khud-ko-sanwaro-aur-dhanwan-ban-jao-sample.pdf"
   },
   {
     "id": "kapoor",
@@ -283,7 +300,8 @@
     "preview": "प्रकृति के प्रत्येक तत्व में सृजन और विज्ञान दोनों के हस्ताक्षर विद्यमान होते हैं, किंतु कुछ पदार्थ ऐसे होते हैं जो स्थूल जगत से सूक्ष्म चेतना की ओर यात्रा का प्रत्यक्ष सेतु बन जाते हैं। कपूर मानव सभ्यता के इतिहास का एक ऐसा ही अद्वितीय प्राकृतिक यौगिक है...",
     "razorpayLink": "https://rzp.io/rzp/cjVyAkvL",
     "free": false,
-    "file": "kapoor.pdf"
+    "file": "kapoor.pdf",
+    "samplePdf": "kapoor-sample.pdf"
   },
   {
     "id": "google-flow-volume-1",
@@ -296,7 +314,8 @@
     "preview": "यह पुस्तक शुरुआती विद्यार्थी, शिक्षक और छोटे वीडियो बनाने वाले रचनाकार के लिए है। वॉल्यूम 1 का लक्ष्य एक स्पष्ट विचार को जाँचने योग्य तीन-शॉट परियोजना में बदलना है। भोजन, टिफिन और काल्पनिक कहानी के उदाहरणों से पहले संदेश तय करें, फिर मॉडल और सेटिंग चुनें और अंत में परिणाम की समीक्षा करें...",
     "razorpayLink": "https://rzp.io/rzp/NJsN3OUd",
     "free": false,
-    "file": "google-flow-volume-1.pdf"
+    "file": "google-flow-volume-1.pdf",
+    "samplePdf": "google-flow-volume-1-sample.pdf"
   },
   {
     "id": "google-flow-volume-2",
@@ -309,7 +328,8 @@
     "preview": "",
     "razorpayLink": "https://rzp.io/rzp/EZJ5VDYE",
     "free": false,
-    "file": "google-flow-volume-2.pdf"
+    "file": "google-flow-volume-2.pdf",
+    "samplePdf": "google-flow-volume-2-sample.pdf"
   },
   {
     "id": "google-flow-volume-3",
@@ -322,7 +342,8 @@
     "preview": "",
     "razorpayLink": "https://rzp.io/rzp/j6oFDkh0",
     "free": false,
-    "file": "google-flow-volume-3.pdf"
+    "file": "google-flow-volume-3.pdf",
+    "samplePdf": "google-flow-volume-3-sample.pdf"
   },
   {
     "id": "google-flow-volume-4",
@@ -335,7 +356,8 @@
     "preview": "",
     "razorpayLink": "https://rzp.io/rzp/JUvP37D",
     "free": false,
-    "file": "google-flow-volume-4.pdf"
+    "file": "google-flow-volume-4.pdf",
+    "samplePdf": "google-flow-volume-4-sample.pdf"
   },
   {
     "id": "google-flow-combo",
@@ -366,7 +388,8 @@
     "preview": "इस पुस्तक में Claude की मदद से तैयार की जाने वाली 36 सेवाएँ हैं — ब्लॉग लेखन, वेबसाइट कॉपीराइटिंग, ई-कॉमर्स उत्पाद विवरण, सोशल मीडिया पोस्ट, ईमेल न्यूज़लेटर, लैंडिंग पेज, ईबुक लेखन, घोस्टराइटिंग, अनुवाद, डेटा विश्लेषण, ऑटोमेशन और डिजिटल उत्पाद जैसी सेवाओं को ग्राहकों के लिए कैसे पेश करें।",
     "razorpayLink": "https://rzp.io/rzp/E12HhKIB",
     "free": false,
-    "file": "claude-ai-se-online-kamai.pdf"
+    "file": "claude-ai-se-online-kamai.pdf",
+    "samplePdf": "claude-ai-se-online-kamai-sample.pdf"
   },
   {
     "id": "gobar-se-kamai-ke-50-tarike",
@@ -379,7 +402,8 @@
     "preview": "इस पुस्तक में गोबर से बनने वाले 50 उत्पाद और सेवाएँ हैं — कंडे-उपले, वर्मी कम्पोस्ट, जीवामृत, घरेलू व सामुदायिक बायोगैस, गोबर के दीपक व पूजा सामग्री, सीड बॉल, गोबर कागज व स्टेशनरी, खाद सदस्यता सेवा और डिजिटल बिक्री जैसे काम कैसे शुरू करें, इसकी पूरी प्रक्रिया और काल्पनिक लागत-आय उदाहरण सहित।",
     "razorpayLink": "https://rzp.io/rzp/gIDp5jq6",
     "free": false,
-    "file": "gobar-se-kamai-ke-50-tarike.pdf"
+    "file": "gobar-se-kamai-ke-50-tarike.pdf",
+    "samplePdf": "gobar-se-kamai-ke-50-tarike-sample.pdf"
   },
   {
     "id": "chatgpt-se-online-kamai-technology",
@@ -392,7 +416,8 @@
     "preview": "इस पुस्तक में ChatGPT से तैयार की जाने वाली 36 सेवाएँ हैं — ब्लॉग लेखन, वेबसाइट कॉपी, यूट्यूब स्क्रिप्ट, माइक्रो कोर्स, ग्राहक सहायता उत्तर, लैंडिंग पेज, चैटबॉट सामग्री, टेम्पलेट पैक जैसी सेवाओं को तैयार कर ग्राहक को कैसे पेश करें, इसकी पूरी प्रक्रिया नमूना इनपुट-आउटपुट सहित।",
     "razorpayLink": "https://rzp.io/rzp/HAdr9sQm",
     "free": false,
-    "file": "chatgpt-se-online-kamai-technology.pdf"
+    "file": "chatgpt-se-online-kamai-technology.pdf",
+    "samplePdf": "chatgpt-se-online-kamai-technology-sample.pdf"
   },
   {
     "id": "paneer-encyclopedia-volume-1",
@@ -405,7 +430,8 @@
     "preview": "भारत की सबसे प्रतिष्ठित पनीर ग्रेवी रेसिपीज़ — शाही पनीर, पनीर बटर मसाला, कढ़ाई पनीर, मटर पनीर, पालक पनीर और अन्य — हर एक में सटीक मात्रा, चरण-दर-चरण विधि, शेफ़ के खास टिप्स और परोसने के सुझाव। 3D सांकेतिक व्यंजन चित्रों सहित।",
     "razorpayLink": "https://rzp.io/rzp/x1j1Vy0",
     "free": false,
-    "file": "paneer-encyclopedia-volume-1.pdf"
+    "file": "paneer-encyclopedia-volume-1.pdf",
+    "samplePdf": "paneer-encyclopedia-volume-1-sample.pdf"
   },
   {
     "id": "51-psychological-laws-of-attraction",
@@ -431,7 +457,8 @@
     "preview": "इस पुस्तक में जल के स्थापित भौतिक गुण, विवादित परिकल्पनाएँ और भारतीय परंपरा के अर्थ साथ रखे गए हैं। अध्यायों में साक्ष्य स्थिति पढ़कर स्थापित परिणाम और व्याख्या में अंतर समझें...",
     "razorpayLink": "https://rzp.io/rzp/ENagicf",
     "free": false,
-    "file": "jal-ki-smriti.pdf"
+    "file": "jal-ki-smriti.pdf",
+    "samplePdf": "jal-ki-smriti-sample.pdf"
   },
   {
     "id": "thali-se-chetna-tak",
@@ -444,7 +471,8 @@
     "preview": "हम जो खाते हैं, वही केवल शरीर नहीं बनता — वही हमारे विचार, संस्कार और भीतर की ऊर्जा बनता है। जिस गुण और भाव के अन्न से हम अपने शरीर को सींचेंगे, हमारे भीतर वैसी ही चेतना जाग्रत होगी...",
     "razorpayLink": "https://rzp.io/rzp/ObtULBRD",
     "free": false,
-    "file": "thali-se-chetna-tak.pdf"
+    "file": "thali-se-chetna-tak.pdf",
+    "samplePdf": "thali-se-chetna-tak-sample.pdf"
   },
   {
     "id": "ai-se-paise-kamane-ke-101-tarike",
@@ -457,7 +485,8 @@
     "preview": "इस किताब में AI से कमाई के 101 तरीके 10 भागों में बांटे गए हैं, हर तरीके को एक जैसे 5-पेज फॉर्मेट (परिचय, स्किल्स, प्रोसेस, प्रैक्टिकल एग्जांपल और अगला कदम) में समझाया गया है, ताकि कोई भी शुरुआती स्टेप-बाय-स्टेप सीखकर तुरंत शुरुआत कर सके।",
     "razorpayLink": "https://rzp.io/rzp/0NHJBJz",
     "free": false,
-    "file": "ai-se-paise-kamane-ke-101-tarike.pdf"
+    "file": "ai-se-paise-kamane-ke-101-tarike.pdf",
+    "samplePdf": "ai-se-paise-kamane-ke-101-tarike-sample.pdf"
   },
   {
     "id": "chandra-mahagranth-volume-1",
@@ -470,7 +499,8 @@
     "preview": "चंद्र महाग्रंथ के तीस खंड तीन भागों में संकलित हैं। यह भाग 1 खंड 1 से 10 को प्रस्तुत करता है — चंद्रमा का वैदिक परिचय, शोध-पद्धति, खगोल विज्ञान व पंचांग, राशि-भाव-नक्षत्र अनुसार फल, ग्रहों के साथ युतियाँ, और चंद्र दशा का विस्तृत विवेचन, शास्त्रीय मत व सांख्यिकीय विश्लेषण सहित।",
     "razorpayLink": "https://rzp.io/rzp/ITS2IoU",
     "free": false,
-    "file": "chandra-mahagranth-volume-1.pdf"
+    "file": "chandra-mahagranth-volume-1.pdf",
+    "samplePdf": "chandra-mahagranth-volume-1-sample.pdf"
   },
   {
     "id": "chandra-mahagranth-volume-2",
@@ -483,7 +513,8 @@
     "preview": "चंद्र महाग्रंथ के तीस खंड तीन भागों में संकलित हैं। यह भाग 2 खंड 11 से 20 को प्रस्तुत करता है — चंद्रमा की ग्रहों के साथ युतियाँ, दृष्टि व प्रभाव, चंद्र दशा का विस्तृत विवेचन, तथा धन-विवाह-करियर-स्वास्थ्य पर पड़ने वाला प्रभाव, शास्त्रीय मत व सांख्यिकीय विश्लेषण सहित।",
     "razorpayLink": "https://rzp.io/rzp/7bNdIBO",
     "free": false,
-    "file": "chandra-mahagranth-volume-2.pdf"
+    "file": "chandra-mahagranth-volume-2.pdf",
+    "samplePdf": "chandra-mahagranth-volume-2-sample.pdf"
   },
   {
     "id": "chandra-mahagranth-volume-3",
@@ -496,7 +527,8 @@
     "preview": "चंद्र महाग्रंथ के तीस खंड तीन भागों में संकलित हैं। यह भाग 3 खंड 21 से 30 को प्रस्तुत करता है — चंद्रमा के रहस्य व विशेष योग, राशि-भाव अनुसार फल, चंद्र दोष व उसके निवारण के उपाय, तथा धन-प्रेम-स्वास्थ्य-करियर में चंद्रमा का प्रभाव, शास्त्रीय मत व सांख्यिकीय विश्लेषण सहित।",
     "razorpayLink": "https://rzp.io/rzp/7ZPdErM",
     "free": false,
-    "file": "chandra-mahagranth-volume-3.pdf"
+    "file": "chandra-mahagranth-volume-3.pdf",
+    "samplePdf": "chandra-mahagranth-volume-3-sample.pdf"
   },
   {
     "id": "dhan-vriddhi-ke-siddh-upay",
@@ -509,7 +541,8 @@
     "preview": "यह पुस्तक धन को धर्म-अर्थ-काम-मोक्ष के संतुलन में समझाते हुए समृद्धि की मानसिकता, श्री सूक्त व कनकधारा जैसे वैदिक उपाय, ग्रह-शांति व वास्तु सूत्र, तथा बचत-निवेश व ऋण-मुक्ति के व्यावहारिक मार्गदर्शन को दस महा-अध्यायों में प्रस्तुत करती है।",
     "razorpayLink": "https://rzp.io/rzp/0Pkp0EF",
     "free": false,
-    "file": "dhan-vriddhi-ke-siddh-upay.pdf"
+    "file": "dhan-vriddhi-ke-siddh-upay.pdf",
+    "samplePdf": "dhan-vriddhi-ke-siddh-upay-sample.pdf"
   },
   {
     "id": "baglamukhi-pili-sarso-mirchi-havan",
@@ -522,7 +555,8 @@
     "preview": "यह पुस्तक शाक्त उपासना की धार्मिक परंपरा का अकादमिक परिचय देती है — माँ बगलामुखी के स्तम्भन शक्ति के प्रतीक को व्यक्ति, परिवार, समाज व दर्शन चार स्तरों पर समझाते हुए, चरक-सुश्रुत संहिता के आयुर्वेदिक संदर्भों, ज्योतिषीय विवेचन और मिर्ची हवन की विधि व सावधानियों को प्रस्तुत करती है।",
     "razorpayLink": "https://rzp.io/rzp/j6XLj4r",
     "free": false,
-    "file": "baglamukhi-pili-sarso-mirchi-havan.pdf"
+    "file": "baglamukhi-pili-sarso-mirchi-havan.pdf",
+    "samplePdf": "baglamukhi-pili-sarso-mirchi-havan-sample.pdf"
   },
   {
     "id": "zindagi-2-0",
@@ -574,7 +608,8 @@
     "preview": "यह पुस्तक तंत्र-ज्ञान को वैदिक दर्शन, मनोविज्ञान और आधुनिक न्यूरोसाइंस के समन्वित दृष्टिकोण से समझने का प्रयास करती है — 42 अध्यायों में कुण्डलिनी, चेतना, मंत्र, ध्यान और न्यूरोसाइंस के वैज्ञानिक आधार, प्रतितर्क और सावधानियों की विस्तृत चर्चा के साथ।",
     "razorpayLink": "https://rzp.io/rzp/u31jgSN",
     "free": false,
-    "file": "tantra-aur-achetan-man.pdf"
+    "file": "tantra-aur-achetan-man.pdf",
+    "samplePdf": "tantra-aur-achetan-man-sample.pdf"
   },
   {
     "id": "vedic-economics-wealth-growth",
@@ -587,7 +622,8 @@
     "preview": "Economic stability is not merely a question of accumulating money. It involves the ability to meet obligations, preserve dignity, learn useful skills and support family and society. This complete English edition assembles all five previously prepared English parts, retaining the ten chapters, fifty illustrated studies, exercises and tables...",
     "razorpayLink": "",
     "free": false,
-    "file": "vedic-economics-wealth-growth.pdf"
+    "file": "vedic-economics-wealth-growth.pdf",
+    "samplePdf": "vedic-economics-wealth-growth-sample.pdf"
   },
   {
     "id": "viparit-rajyog",
@@ -600,7 +636,8 @@
     "preview": "वैदिक ज्योतिष शास्त्र की विशाल परंपरा में 'विपरीत राजयोग' एक ऐसा अद्भुत और रहस्यमयी सिद्धांत है जो सामान्य मनुष्य की सोच को पूरी तरह बदल देता है। हमारे प्राचीन ऋषियों ने ब्रह्मांड की ऊर्जा के उस गहन नियम को खोज निकाला जहाँ घनघोर विपत्ति, संघर्ष और बाधाओं के बीच से ही राजा के समान वैभव, सत्ता और यश का उदय होता है...",
     "razorpayLink": "",
     "free": false,
-    "file": "viparit-rajyog.pdf"
+    "file": "viparit-rajyog.pdf",
+    "samplePdf": "viparit-rajyog-sample.pdf"
   },
   {
     "id": "mangal-mahagranth-volume-1",
@@ -613,7 +650,8 @@
     "preview": "मंगल महाग्रंथ की यह छह-भागीय श्रृंखला मंगल ग्रह पर विस्तृत शोध प्रस्तुत करती है। खंड 1 मंगल की पौराणिक व सांस्कृतिक पहचान से आरंभ होकर आधुनिक खगोल-विज्ञान तक मंगल का परिचय देता है, साथ ही उसके कारकत्व व स्वभाव का प्रारंभिक विश्लेषण प्रस्तुत करता है।",
     "razorpayLink": "https://rzp.io/rzp/zF6eLFb1",
     "free": false,
-    "file": "mangal-mahagranth-volume-1.pdf"
+    "file": "mangal-mahagranth-volume-1.pdf",
+    "samplePdf": "mangal-mahagranth-volume-1-sample.pdf"
   },
   {
     "id": "mangal-mahagranth-volume-2",
@@ -626,7 +664,8 @@
     "preview": "खंड 2 मंगल की राशि व भाव अनुसार फल-विवेचना पर केंद्रित है — प्रत्येक राशि में मंगल का प्रभाव, बारह भावों में उसका फल, तथा अन्य ग्रहों से बनने वाली युति-दृष्टि व संबंधों का शास्त्रीय विश्लेषण।",
     "razorpayLink": "https://rzp.io/rzp/AO9SHoF",
     "free": false,
-    "file": "mangal-mahagranth-volume-2.pdf"
+    "file": "mangal-mahagranth-volume-2.pdf",
+    "samplePdf": "mangal-mahagranth-volume-2-sample.pdf"
   },
   {
     "id": "mangal-mahagranth-volume-3",
@@ -639,7 +678,8 @@
     "preview": "खंड 3 मंगल से बनने वाले प्रमुख योगों — रुचक महापुरुष योग, धनयोग, राजयोग — तथा मंगल की महादशा, अंतर्दशा व गोचर के जीवन-फल का विश्लेषण करता है, साथ ही धन, करियर, विवाह, संतान, स्वास्थ्य व मनोविज्ञान पर इसके प्रभाव को विस्तार से समझाता है।",
     "razorpayLink": "https://rzp.io/rzp/pu9hv4WP",
     "free": false,
-    "file": "mangal-mahagranth-volume-3.pdf"
+    "file": "mangal-mahagranth-volume-3.pdf",
+    "samplePdf": "mangal-mahagranth-volume-3-sample.pdf"
   },
   {
     "id": "mangal-mahagranth-volume-4",
@@ -652,7 +692,8 @@
     "preview": "खंड 4 सूक्ष्म ज्योतिष पर केंद्रित है — 27 नक्षत्रों में मंगल के फल, नवांश व वर्ग कुंडली विश्लेषण, मंगल-दोष व अन्य समस्याओं के सिद्ध उपाय-मंत्र-अनुष्ठान, तथा आधुनिक शोध एवं वास्तविक केस-स्टडी पर आधारित निष्कर्ष प्रस्तुत करता है।",
     "razorpayLink": "https://rzp.io/rzp/C9iiVN5w",
     "free": false,
-    "file": "mangal-mahagranth-volume-4.pdf"
+    "file": "mangal-mahagranth-volume-4.pdf",
+    "samplePdf": "mangal-mahagranth-volume-4-sample.pdf"
   },
   {
     "id": "guru-brihaspati-mahagranth",
@@ -665,7 +706,8 @@
     "preview": "गुरु बृहस्पति महाग्रंथ वैदिक ज्योतिष व खगोल-विज्ञान पर आधारित एक संपूर्ण शोध-ग्रंथ है, जो गुरु ग्रह के पौराणिक स्वरूप से शुरू होकर राशि-भाव-नक्षत्र अनुसार फल, प्रमुख योग (धनयोग, राजयोग, गजकेसरी योग), गुरु दशा-अंतर्दशा, तथा धन-विवाह-संतान-करियर-स्वास्थ्य पर पड़ने वाले प्रभाव व सिद्ध उपायों तक, 180 अध्यायों में विस्तृत विवेचन प्रस्तुत करता है।",
     "razorpayLink": "https://rzp.io/rzp/lSJQQV5u",
     "free": false,
-    "file": "guru-brihaspati-mahagranth.pdf"
+    "file": "guru-brihaspati-mahagranth.pdf",
+    "samplePdf": "guru-brihaspati-mahagranth-sample.pdf"
   },
   {
     "id": "dhanyog-aur-rajyog-khand-4",
@@ -678,7 +720,8 @@
     "preview": "यह खंड धनयोग व राजयोग के शास्त्रीय सिद्धांतों, उन्हें बनाने वाली ग्रह-स्थितियों तथा उनके फल की विस्तृत व्याख्या प्रस्तुत करता है, साथ ही तुलनात्मक कुंडली-उदाहरणों व गणितीय दशा-विश्लेषण द्वारा अवधारणाओं को व्यावहारिक रूप से समझाता है।",
     "razorpayLink": "https://rzp.io/rzp/P5Tfd54",
     "free": false,
-    "file": "dhanyog-aur-rajyog-khand-4.pdf"
+    "file": "dhanyog-aur-rajyog-khand-4.pdf",
+    "samplePdf": "dhanyog-aur-rajyog-khand-4-sample.pdf"
   },
   {
     "id": "dhanyog-aur-rajyog-khand-2",
@@ -691,7 +734,8 @@
     "preview": "यह खंड धन व लाभ से जुड़े भावों के संबंध, त्रिकोण-धन विश्लेषण, पेशागत लाभ तथा संचय-व्यय के शास्त्रीय सिद्धांतों का क्रमिक अध्ययन प्रस्तुत करता है, साथ ही ग्रहबल व दशा की भूमिका को उदाहरण कुंडलियों द्वारा समझाता है।",
     "razorpayLink": "https://rzp.io/rzp/P14lt6bh",
     "free": false,
-    "file": "dhanyog-aur-rajyog-khand-2.pdf"
+    "file": "dhanyog-aur-rajyog-khand-2.pdf",
+    "samplePdf": "dhanyog-aur-rajyog-khand-2-sample.pdf"
   },
   {
     "id": "dhanyog-aur-rajyog-khand-1",
@@ -704,7 +748,8 @@
     "preview": "इस खंड में धनयोग व राजयोग के निर्णय की नींव रखी गई है — धनभावों, लग्न, भाग्य-स्थान व राजसत्ता के शास्त्रीय सूत्रों का मूल पाठ, गणना की पद्धति तथा तुलनात्मक उदाहरण कुंडलियों द्वारा क्रमबद्ध परिचय दिया गया है।",
     "razorpayLink": "https://rzp.io/rzp/GEwQ1bHS",
     "free": false,
-    "file": "dhanyog-aur-rajyog-khand-1.pdf"
+    "file": "dhanyog-aur-rajyog-khand-1.pdf",
+    "samplePdf": "dhanyog-aur-rajyog-khand-1-sample.pdf"
   },
   {
     "id": "dhanyog-aur-rajyog-khand-3",
@@ -717,6 +762,7 @@
     "preview": "यह खंड राजयोग व सामाजिक प्रतिष्ठा से जुड़े भावों, पद-अधिकार व नेतृत्व क्षमता तथा जनप्रतिष्ठा के शास्त्रीय सिद्धांतों का विवेचन करता है, साथ ही तुलनात्मक कुंडली-उदाहरणों द्वारा अवधारणाओं को स्पष्ट करता है।",
     "razorpayLink": "https://rzp.io/rzp/1DjNqyJl",
     "free": false,
-    "file": "dhanyog-aur-rajyog-khand-3.pdf"
+    "file": "dhanyog-aur-rajyog-khand-3.pdf",
+    "samplePdf": "dhanyog-aur-rajyog-khand-3-sample.pdf"
   }
 ]
