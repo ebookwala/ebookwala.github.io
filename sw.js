@@ -3,13 +3,13 @@
 // It deliberately never caches PDFs, books.json, or any Firebase/Razorpay
 // request: those must always be fresh (purchases, entitlements, catalog
 // updates) and PDFs are far too large to keep in the Cache Storage quota.
-const CACHE_NAME = "ebookwala-shell-v1";
+const CACHE_NAME = "ebookwala-shell-v2";
 const SHELL_FILES = [
   "/index.html",
-  "/style.css?v=5",
-  "/app.js?v=5",
-  "/auth.js?v=5",
-  "/subscription.js?v=5",
+  "/style.css?v=6",
+  "/app.js?v=6",
+  "/auth.js?v=6",
+  "/subscription.js?v=6",
   "/chatbot.js?v=1",
   "/manifest.json",
   "/favicon.ico",

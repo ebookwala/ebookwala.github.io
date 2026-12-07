@@ -6,6 +6,71 @@ let activeCategory = "All";
 let activeType = "all";   // all | free | paid | combo
 let activeSort = "default"; // default | price-asc | price-desc
 
+// ---------- Wishlist + Recently Viewed (localStorage, per-device, no login needed) ----------
+const WISHLIST_KEY = "ebookwala:wishlist";
+const RECENT_KEY = "ebookwala:recent";
+const RECENT_LIMIT = 12;
+
+function readIdList(key) {
+    try { const a = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+}
+function writeIdList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+}
+
+function isWishlisted(id) { return readIdList(WISHLIST_KEY).includes(id); }
+function toggleWishlist(id) {
+    const list = readIdList(WISHLIST_KEY);
+    const i = list.indexOf(id);
+    if (i === -1) list.unshift(id); else list.splice(i, 1);
+    writeIdList(WISHLIST_KEY, list);
+    window.dispatchEvent(new CustomEvent("ebook-wishlist"));
+    return i === -1; // true = now wishlisted
+}
+
+function recordRecentlyViewed(id) {
+    let list = readIdList(RECENT_KEY).filter(x => x !== id);
+    list.unshift(id);
+    if (list.length > RECENT_LIMIT) list = list.slice(0, RECENT_LIMIT);
+    writeIdList(RECENT_KEY, list);
+}
+
+function wishlistHeartHtml(id) {
+    const on = isWishlisted(id);
+    return `<button type="button" class="wishlist-heart${on ? " active" : ""}" data-wishlist-id="${id}" title="${on ? "Pasandida se hatayein" : "Pasandida mein jodein"}" aria-label="Wishlist">${on ? "❤️" : "🤍"}</button>`;
+}
+
+// One delegated click handler for every heart icon on the page (cards +
+// book detail), so re-rendering the grid never needs to re-bind anything.
+function initWishlistButtons(root) {
+    (root || document).addEventListener("click", e => {
+        const btn = e.target.closest("[data-wishlist-id]");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const nowOn = toggleWishlist(btn.dataset.wishlistId);
+        btn.classList.toggle("active", nowOn);
+        btn.textContent = nowOn ? "❤️" : "🤍";
+        btn.title = nowOn ? "Pasandida se hatayein" : "Pasandida mein jodein";
+    });
+}
+
+function renderRecentlyViewed() {
+    const row = document.getElementById("recentlyViewedRow");
+    if (!row) return;
+    const ids = readIdList(RECENT_KEY);
+    const books = ids.map(id => ALL_BOOKS.find(b => b.id === id)).filter(Boolean).slice(0, 10);
+    if (!books.length) { row.style.display = "none"; return; }
+    row.style.display = "block";
+    row.innerHTML = `<h3 class="section-label">🕑 Haal hi mein dekhi gayi</h3>
+        <div class="recent-strip">${books.map(b => `
+            <a class="recent-card" href="${encodeURIComponent(b.id)}.html">
+                <img src="${b.cover}" alt="${b.title}" loading="lazy">
+                <span>${b.title}</span>
+            </a>`).join("")}</div>`;
+}
+
 function bookType(b) {
     if (Array.isArray(b.comboItems) && b.comboItems.length) return "combo";
     if (b.free || b.price === 0) return "free";
@@ -254,6 +319,7 @@ function renderGrid(books) {
                 <img src="${b.cover}" alt="${b.title}" loading="lazy">
                 <span class="category-badge">${b.category}</span>
             </a>
+            ${wishlistHeartHtml(b.id)}
             <div class="info">
                 <a class="title" href="${href}">${b.title}</a>
                 <p class="desc">${shortDesc(b)}</p>
@@ -292,7 +358,10 @@ function applyFilters() {
     if (activeCategory !== "All") {
         filtered = filtered.filter(b => b.category === activeCategory);
     }
-    if (activeType !== "all") {
+    if (activeType === "wishlist") {
+        const wl = readIdList(WISHLIST_KEY);
+        filtered = filtered.filter(b => wl.includes(b.id));
+    } else if (activeType !== "all") {
         filtered = filtered.filter(b => bookType(b) === activeType);
     }
     if (tokens.length) {
@@ -339,8 +408,10 @@ function renderSubBanner() {
 function initHome() {
     initAuthBar();
     initHeaderMenu();
-    loadBooks();
+    loadBooks().then(renderRecentlyViewed);
     initGridActions();
+    initWishlistButtons();
+    window.addEventListener("ebook-wishlist", () => { if (activeType === "wishlist") applyFilters(); });
     const search = document.getElementById("searchInput");
     if (search) search.addEventListener("input", applyFilters);
     const typeFilters = document.getElementById("typeFilters");
@@ -442,7 +513,7 @@ async function initBookPage() {
             <span class="category-pill">${book.category}</span>
             <h2>${book.title}</h2>
             <p>${book.description}</p>
-            <div class="price-tag ${isFree ? 'free' : ''}">${isFree ? 'Free' : '₹' + book.price}</div>
+            <div class="price-tag ${isFree ? 'free' : ''}">${isFree ? 'Free' : '₹' + book.price} ${wishlistHeartHtml(book.id)}</div>
             ${actions}
             <div class="share-wrap" id="shareWrap"></div>
             <p class="preview-label">📖 Namuna (koi login zaroori nahi, pehle 15 pages):</p>
@@ -451,6 +522,8 @@ async function initBookPage() {
 
     initShare(book);
     initSamplePreview(book);
+    initWishlistButtons();
+    recordRecentlyViewed(book.id);
 
     if (isFree && book.file) {
         document.getElementById("readBtn").addEventListener("click", () => {
