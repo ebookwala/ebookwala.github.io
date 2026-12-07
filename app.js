@@ -54,6 +54,13 @@ function renderAuthBar(user) {
     }
 }
 
+// ---------- PWA: register the service worker (app-shell cache only) ----------
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+}
+
 function initAuthBar() {
     onAuth(renderAuthBar);
     onAuth(updateProfileGate);
