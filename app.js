@@ -80,10 +80,27 @@ function bookType(b) {
 // A lowercase blob of every field a reader might type, so search works
 // whether they type Devanagari ("राहु") or the romanized spelling ("rahu") —
 // the book's own id (e.g. "rahu-mahagranth") already is that romanization.
+// People typing Hinglish spell the same word several different ways
+// ("kitaab"/"kitab", "vigyan"/"vigyan", "shree"/"shri", "jyotish"/"jyotis").
+// This folds the common variations down to one form, applied to both the
+// catalog's search index and whatever the user types, so those variants
+// line up with each other instead of needing an exact-spelling match.
+function normalizeHinglish(s) {
+    return (s || "")
+        .toLowerCase()
+        .replace(/ee/g, "i")
+        .replace(/oo/g, "u")
+        .replace(/w/g, "v")
+        .replace(/ph/g, "f")
+        .replace(/z/g, "j")
+        .replace(/(.)\1+/g, "$1"); // "mahaa" -> "maha", "shree" -> "shri" (after ee->i above)
+}
+
 function buildSearchIndex(b) {
-    return [b.title, b.description, b.author, b.category, (b.id || "").replace(/[-_]/g, " ")]
+    const raw = [b.title, b.description, b.author, b.category, (b.id || "").replace(/[-_]/g, " ")]
         .join(" ")
         .toLowerCase();
+    return raw + " " + normalizeHinglish(raw);
 }
 
 // ---------- Login helpers (auth.js sets window.ebookAuth) ----------
@@ -367,7 +384,14 @@ function applyFilters() {
     if (tokens.length) {
         // Every typed word must appear somewhere in the book's index — lets
         // "rahu mahagranth" or just "mahagranth" both find the same book.
-        filtered = filtered.filter(b => tokens.every(t => (b._search || buildSearchIndex(b)).includes(t)));
+        // Each token is also checked against its normalized Hinglish form,
+        // so "shree"/"shri", "kitaab"/"kitab", "vigyan"/"wigyan" etc. all
+        // find the same result regardless of which spelling was typed.
+        const normTokens = tokens.map(normalizeHinglish);
+        filtered = filtered.filter(b => {
+            const idx = b._search || buildSearchIndex(b);
+            return tokens.every((t, i) => idx.includes(t) || idx.includes(normTokens[i]));
+        });
     }
     if (activeSort === "price-asc") filtered = [...filtered].sort((a, b) => (a.price || 0) - (b.price || 0));
     else if (activeSort === "price-desc") filtered = [...filtered].sort((a, b) => (b.price || 0) - (a.price || 0));
