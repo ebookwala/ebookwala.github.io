@@ -1,1 +1,2 @@
 *.docx
+scripts/__pycache__/
