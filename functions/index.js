@@ -207,8 +207,75 @@ exports.createTrialSubscription = onCall(
  * subscription.* events AND order.paid, with the same secret as
  * RAZORPAY_WEBHOOK_SECRET.
  */
+/**
+ * HTML for the "thank you for buying" email sent to a customer right after
+ * a one-time book purchase unlocks. Matches the site's neon-green theme.
+ */
+function buildPurchaseEmailHtml(name, book, readUrl, coverUrl) {
+  const safeName = name || "Dost";
+  return `
+  <div style="font-family:Arial,Helvetica,sans-serif;background:#f4f4f4;padding:24px 0">
+    <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e5e5">
+      <div style="background:#0d1f12;padding:22px 24px;text-align:center">
+        <span style="color:#39ff6a;font-size:22px;font-weight:bold;letter-spacing:0.5px">📚 ebookwala</span>
+      </div>
+      <div style="padding:28px 26px">
+        <p style="font-size:16px;color:#222;margin:0 0 6px">Namaste ${safeName} 🙏</p>
+        <p style="font-size:15px;color:#333;line-height:1.6;margin:0 0 20px">
+          Aapka payment safaltapoorvak mil gaya hai aur aapki ebook ab turant unlock ho chuki hai.
+          Niche "Ab Padhein" button se aap use abhi padhna shuru kar sakte hain.
+        </p>
+        <div style="border:1px solid #ddf5e2;border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;background:#f6fff8">
+          ${coverUrl ? `<img src="${coverUrl}" alt="${book.title}" width="70" style="border-radius:6px;flex-shrink:0;display:block">` : ""}
+          <div>
+            <div style="font-size:15px;font-weight:bold;color:#0d1f12">${book.title}</div>
+            ${book.author ? `<div style="font-size:12.5px;color:#777;margin-top:2px">${book.author}</div>` : ""}
+            <div style="font-size:13px;color:#2a8f45;margin-top:4px;font-weight:bold">₹${book.price} — Payment Successful ✅</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin:26px 0 10px">
+          <a href="${readUrl}" style="background:#39ff6a;color:#0d1f12;text-decoration:none;font-weight:bold;padding:12px 30px;border-radius:30px;display:inline-block;font-size:15px">Ab Padhein →</a>
+        </div>
+        <p style="font-size:12.5px;color:#999;text-align:center;margin:18px 0 0">
+          Ye ebook aapke ebookwala account ("Mera Account" page) mein hamesha ke liye saved rahegi, jab chahein dobara padh sakte hain.
+        </p>
+      </div>
+      <div style="background:#fafafa;padding:16px 24px;border-top:1px solid #eee;text-align:center">
+        <p style="font-size:12px;color:#888;margin:0">Koi sawaal ho to seedha reply karein, ya WhatsApp karein: <a href="https://wa.me/919806117775" style="color:#2a8f45;text-decoration:none">9806117775</a></p>
+        <p style="font-size:11px;color:#bbb;margin:8px 0 0">© ebookwala</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+/**
+ * Best-effort: sends the purchase-confirmation email above. Never throws —
+ * a failure here must never block the webhook from unlocking the book.
+ */
+async function sendPurchaseEmail(toEmail, name, book) {
+  if (!toEmail || !book) return;
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: GMAIL_USER.value(), pass: GMAIL_APP_PASSWORD.value() },
+    });
+    const readUrl = `https://ebookwala.github.io/${encodeURIComponent(book.id)}.html`;
+    const coverUrl = book.cover ? `https://ebookwala.github.io/${book.cover}` : null;
+    await transporter.sendMail({
+      from: `"ebookwala" <${GMAIL_USER.value()}>`,
+      to: toEmail,
+      subject: `✅ Aapki ebook mil gayi — ${book.title} | ebookwala`,
+      text: `Namaste ${name || "Dost"},\n\nAapka payment safal ho gaya hai. "${book.title}" ab aapke ebookwala account mein unlock ho chuki hai.\n\nAb padhein: ${readUrl}\n\nDhanyavaad,\nebookwala`,
+      html: buildPurchaseEmailHtml(name, book, readUrl, coverUrl),
+    });
+    logger.info("Purchase confirmation email sent", { toEmail, bookId: book.id });
+  } catch (err) {
+    logger.error("sendPurchaseEmail failed (non-blocking)", err);
+  }
+}
+
 exports.razorpayWebhook = onRequest(
-  { region: REGION, secrets: [RAZORPAY_WEBHOOK_SECRET] },
+  { region: REGION, secrets: [RAZORPAY_WEBHOOK_SECRET, GMAIL_USER, GMAIL_APP_PASSWORD] },
   async (req, res) => {
     const signature = req.headers["x-razorpay-signature"];
     const rawBody = req.rawBody;
@@ -261,6 +328,21 @@ exports.razorpayWebhook = onRequest(
           { merge: true }
         );
         logger.info("Book purchase unlocked", { uid: buyerUid, bookId, idsToUnlock, orderId: orderEntity.id });
+
+        // Send the "thank you for buying" email — best-effort, never blocks
+        // or fails the webhook response above.
+        try {
+          const buyerSnap = await db.collection("users").doc(buyerUid).get();
+          const buyer = buyerSnap.exists ? buyerSnap.data() : null;
+          const booksRes2 = await fetch("https://ebookwala.github.io/books.json");
+          const allBooks = await booksRes2.json();
+          const purchasedBook = allBooks.find((b) => b.id === bookId);
+          if (buyer && buyer.email && purchasedBook) {
+            await sendPurchaseEmail(buyer.email, buyer.displayName, purchasedBook);
+          }
+        } catch (err) {
+          logger.error("Purchase email step failed (non-blocking)", err);
+        }
       } else {
         logger.warn("order.paid webhook missing notes", { orderId: orderEntity.id });
       }
