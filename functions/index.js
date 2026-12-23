@@ -323,10 +323,14 @@ exports.razorpayWebhook = onRequest(
         } catch (err) {
           logger.error("Fetching books.json for combo lookup failed", err);
         }
-        await db.collection("users").doc(buyerUid).set(
-          { purchasedBooks: admin.firestore.FieldValue.arrayUnion(...idsToUnlock) },
-          { merge: true }
-        );
+        // purchaseDates records *when* each book id was unlocked, keyed by
+        // book id (dot-path merge so it adds to the map instead of
+        // replacing it) — this is what lets the admin panel show a
+        // purchase-history log with real dates, not just a book count.
+        const purchaseUpdate = { purchasedBooks: admin.firestore.FieldValue.arrayUnion(...idsToUnlock) };
+        const now = admin.firestore.FieldValue.serverTimestamp();
+        idsToUnlock.forEach((id) => { purchaseUpdate[`purchaseDates.${id}`] = now; });
+        await db.collection("users").doc(buyerUid).set(purchaseUpdate, { merge: true });
         logger.info("Book purchase unlocked", { uid: buyerUid, bookId, idsToUnlock, orderId: orderEntity.id });
 
         // Send the "thank you for buying" email — best-effort, never blocks
@@ -553,9 +557,42 @@ exports.adminListUsers = onCall({ region: REGION, secrets: [ADMIN_EMAIL] }, asyn
     throw new HttpsError("permission-denied", "Aap is page ko kholne ke liye authorized nahi hain.");
   }
 
-  const snap = await db.collection("users").get();
-  const users = snap.docs.map((doc) => {
+  const [usersSnap, subsSnap] = await Promise.all([
+    db.collection("users").get(),
+    db.collection("subscriptions").get(),
+  ]);
+
+  // A user could in theory have more than one subscription doc over time
+  // (cancelled, then started a fresh one) — keep the most recently created.
+  const subsByUid = {};
+  subsSnap.docs.forEach((doc) => {
+    const s = doc.data() || {};
+    if (!s.uid) return;
+    const thisMs = s.createdAt && s.createdAt.toMillis ? s.createdAt.toMillis() : 0;
+    const prev = subsByUid[s.uid];
+    const prevMs = prev && prev.createdAt && prev.createdAt.toMillis ? prev.createdAt.toMillis() : -1;
+    if (!prev || thisMs >= prevMs) subsByUid[s.uid] = s;
+  });
+
+  const purchases = [];
+  const users = usersSnap.docs.map((doc) => {
     const d = doc.data() || {};
+    const sub = subsByUid[doc.id];
+    const purchaseDates = d.purchaseDates || {};
+
+    (d.purchasedBooks || []).forEach((bookId) => {
+      const ts = purchaseDates[bookId];
+      purchases.push({
+        uid: doc.id,
+        email: d.email || null,
+        displayName: d.displayName || null,
+        bookId,
+        // null when the book was unlocked before this date-tracking was
+        // added, or via the manual admin-unlock tool — shown as "—" on site
+        purchasedAt: ts && ts.toDate ? ts.toDate().toISOString() : null,
+      });
+    });
+
     return {
       uid: doc.id,
       email: d.email || null,
@@ -566,11 +603,18 @@ exports.adminListUsers = onCall({ region: REGION, secrets: [ADMIN_EMAIL] }, asyn
       profession: d.profession || null,
       profileCompleted: !!d.profileCompleted,
       subscriptionStatus: (d.subscription && d.subscription.status) || null,
+      // When they first started a trial/subscription (Razorpay subscription doc's createdAt)
+      subscriptionSince: sub && sub.createdAt && sub.createdAt.toDate ? sub.createdAt.toDate().toISOString() : null,
+      // Current billing cycle's end / next renewal date (Razorpay current_end, unix seconds)
+      subscriptionCurrentEnd: sub && sub.currentEnd ? new Date(sub.currentEnd * 1000).toISOString() : null,
       purchasedBooksCount: (d.purchasedBooks || []).length,
       trialUsed: !!d.trialUsed,
     };
   });
-  return { users };
+
+  purchases.sort((a, b) => (b.purchasedAt || "").localeCompare(a.purchasedAt || ""));
+
+  return { users, purchases };
 });
 
 /**
