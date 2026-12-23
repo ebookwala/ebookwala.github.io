@@ -151,11 +151,12 @@ window.saveProfile = async function saveProfile(fields) {
 };
 
 // Used by admin.html. Only succeeds for the ADMIN_EMAIL Google account —
-// everyone else gets a Firebase "permission-denied" error.
+// everyone else gets a Firebase "permission-denied" error. Returns both the
+// per-user list and a flat purchase-history log (book id + date).
 window.adminListUsers = async function adminListUsers() {
   const fn = httpsCallable(functions, "adminListUsers");
   const { data } = await fn();
-  return data.users || [];
+  return { users: data.users || [], purchases: data.purchases || [] };
 };
 
 // Used by admin.html's manual reconciliation tool. Only succeeds for the
