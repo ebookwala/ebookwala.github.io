@@ -492,6 +492,88 @@ exports.adminListUsers = onCall({ region: REGION, secrets: [ADMIN_EMAIL] }, asyn
 });
 
 /**
+ * Owner-only reconciliation tool: manually unlocks one book for one user by
+ * email. Covers the case where a Razorpay payment succeeded (visible in the
+ * Razorpay Dashboard) but the webhook never unlocked the book for the
+ * account — e.g. the user paused/closed the checkout before the in-page
+ * "payment success" reload, or support needs to grant access directly.
+ * Same ADMIN_EMAIL gate as adminListUsers.
+ */
+exports.adminGrantBookAccess = onCall({ region: REGION, secrets: [ADMIN_EMAIL] }, async (request) => {
+  const callerEmail = (request.auth && request.auth.token.email || "").toLowerCase();
+  const adminEmail = (ADMIN_EMAIL.value() || "").toLowerCase();
+  if (!callerEmail || !adminEmail || callerEmail !== adminEmail) {
+    throw new HttpsError("permission-denied", "Aap is action ke liye authorized nahi hain.");
+  }
+
+  const email = String((request.data && request.data.email) || "").trim().toLowerCase();
+  const bookId = String((request.data && request.data.bookId) || "").trim();
+  if (!email || !bookId) {
+    throw new HttpsError("invalid-argument", "Email aur bookId dono zaroori hain.");
+  }
+
+  const snap = await db.collection("users").where("email", "==", email).limit(1).get();
+  if (snap.empty) {
+    throw new HttpsError(
+      "not-found",
+      "Is email se koi user nahi mila. User ko kam se kam ek baar site par Google se login karna hoga, tabhi unka account banega."
+    );
+  }
+  const userDoc = snap.docs[0];
+
+  await userDoc.ref.set(
+    { purchasedBooks: admin.firestore.FieldValue.arrayUnion(bookId) },
+    { merge: true }
+  );
+
+  logger.info("Admin manually granted book access", {
+    adminEmail: callerEmail,
+    targetEmail: email,
+    bookId,
+    uid: userDoc.id,
+  });
+
+  return { ok: true, uid: userDoc.id };
+});
+
+/**
+ * Owner-only: undo of adminGrantBookAccess, for correcting a mistaken grant.
+ */
+exports.adminRevokeBookAccess = onCall({ region: REGION, secrets: [ADMIN_EMAIL] }, async (request) => {
+  const callerEmail = (request.auth && request.auth.token.email || "").toLowerCase();
+  const adminEmail = (ADMIN_EMAIL.value() || "").toLowerCase();
+  if (!callerEmail || !adminEmail || callerEmail !== adminEmail) {
+    throw new HttpsError("permission-denied", "Aap is action ke liye authorized nahi hain.");
+  }
+
+  const email = String((request.data && request.data.email) || "").trim().toLowerCase();
+  const bookId = String((request.data && request.data.bookId) || "").trim();
+  if (!email || !bookId) {
+    throw new HttpsError("invalid-argument", "Email aur bookId dono zaroori hain.");
+  }
+
+  const snap = await db.collection("users").where("email", "==", email).limit(1).get();
+  if (snap.empty) {
+    throw new HttpsError("not-found", "Is email se koi user nahi mila.");
+  }
+  const userDoc = snap.docs[0];
+
+  await userDoc.ref.set(
+    { purchasedBooks: admin.firestore.FieldValue.arrayRemove(bookId) },
+    { merge: true }
+  );
+
+  logger.info("Admin manually revoked book access", {
+    adminEmail: callerEmail,
+    targetEmail: email,
+    bookId,
+    uid: userDoc.id,
+  });
+
+  return { ok: true, uid: userDoc.id };
+});
+
+/**
  * Called by the GitHub Action (.github/workflows/notify-new-books.yml)
  * whenever a push to main adds a new book to books.json. Emails every
  * logged-in user (anyone with an `email` field in their users/{uid} doc,
