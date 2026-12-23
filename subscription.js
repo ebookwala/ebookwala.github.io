@@ -158,6 +158,20 @@ window.adminListUsers = async function adminListUsers() {
   return data.users || [];
 };
 
+// Used by admin.html's manual reconciliation tool. Only succeeds for the
+// ADMIN_EMAIL Google account.
+window.adminGrantBookAccess = async function adminGrantBookAccess(email, bookId) {
+  const fn = httpsCallable(functions, "adminGrantBookAccess");
+  const { data } = await fn({ email, bookId });
+  return data;
+};
+
+window.adminRevokeBookAccess = async function adminRevokeBookAccess(email, bookId) {
+  const fn = httpsCallable(functions, "adminRevokeBookAccess");
+  const { data } = await fn({ email, bookId });
+  return data;
+};
+
 window.cancelSubscription = async function cancelSubscription() {
   if (!confirm("Kya aap apna ebookwala subscription cancel karna chahte hain? Agle mahine se ₹49 nahi katega.")) return;
   try {
